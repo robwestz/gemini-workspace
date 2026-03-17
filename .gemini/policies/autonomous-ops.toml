@@ -1,0 +1,58 @@
+# Auto-approve säkra läsoperationer
+[[rule]]
+toolName = ["read_file", "read_many_files", "glob", "grep_search", "list_directory"]
+decision = "allow"
+priority = 100
+
+# Säkra shell-kommandon
+[[rule]]
+toolName = "run_shell_command"
+commandPrefix = ["git status", "git log", "git diff", "git branch", "ls", "dir", "cat", "head", "tail", "find", "which", "python --version", "node --version", "pip list", "uv", "pytest", "python -m pytest"]
+decision = "allow"
+priority = 200
+
+# Icke-destruktiva git-operationer
+[[rule]]
+toolName = "run_shell_command"
+commandPrefix = ["git add", "git commit", "git checkout -b", "git switch", "git fetch", "git pull"]
+decision = "allow"
+priority = 150
+
+# Python-testexekvering
+[[rule]]
+toolName = "run_shell_command"
+commandRegex = "python.*test"
+decision = "allow"
+priority = 150
+
+# Filskrivning (auto_edit mode)
+[[rule]]
+toolName = ["write_file", "replace"]
+decision = "allow"
+priority = 100
+modes = ["autoEdit", "yolo"]
+
+# Planerings- och minnesverktyg
+[[rule]]
+toolName = ["enter_plan_mode", "exit_plan_mode", "write_todos", "save_memory", "activate_skill"]
+decision = "allow"
+priority = 300
+
+# Websökning
+[[rule]]
+toolName = ["google_web_search", "web_fetch"]
+decision = "allow"
+priority = 100
+
+# Egna MCP-servrar
+[[rule]]
+mcpName = ["adk-backend", "filesystem", "memory-server"]
+toolName = "*"
+decision = "allow"
+priority = 200
+
+# Subagent-delegering
+[[rule]]
+toolName = ["codebase_investigator", "generalist", "code-writer", "tester", "deployer", "researcher", "reviewer", "adk-backend"]
+decision = "allow"
+priority = 250

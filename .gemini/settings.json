@@ -1,0 +1,22 @@
+{
+  "general": { "defaultApprovalMode": "auto_edit", "checkpointing": { "enabled": true } },
+  "mcpServers": {
+    "adk-backend": {
+      "command": "python",
+      "args": ["-m", "uvicorn", "server:app", "--host", "127.0.0.1", "--port", "8000"],
+      "cwd": "./adk-backend",
+      "env": { "GOOGLE_API_KEY": "$GOOGLE_API_KEY" }
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."]
+    }
+  },
+  "agents": {
+    "overrides": {
+      "codebase_investigator": { "runConfig": { "maxTurns": 50 } },
+      "generalist": { "runConfig": { "maxTurns": 30 } }
+    }
+  },
+  "experimental": { "enableAgents": true, "modelSteering": true }
+}

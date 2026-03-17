@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  adk-backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.adk
+    ports:
+      - "8000:8000"
+    env_file:
+      - ../adk-backend/.env
+    volumes:
+      - ../data:/app/data
+      - ../memory:/app/memory
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/.well-known/agent.json"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  mongodb:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-changeme}
+    profiles:
+      - cloud
+
+volumes:
+  mongo-data:

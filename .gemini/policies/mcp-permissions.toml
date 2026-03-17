@@ -1,0 +1,18 @@
+# Tillåt alla verktyg från betrodda MCP-servrar
+[[rule]]
+mcpName = "filesystem"
+toolName = "*"
+decision = "allow"
+priority = 200
+
+[[rule]]
+mcpName = "memory-server"
+toolName = "*"
+decision = "allow"
+priority = 200
+
+# Standard: fråga för okända MCP-verktyg
+[[rule]]
+toolName = "mcp_*"
+decision = "ask_user"
+priority = 50

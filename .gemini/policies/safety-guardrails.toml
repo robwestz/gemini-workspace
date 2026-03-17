@@ -1,0 +1,35 @@
+# Blockera destruktiva operationer
+[[rule]]
+toolName = "run_shell_command"
+commandPrefix = ["rm -rf /", "rm -rf ~", "format", "del /s /q C:", "shutdown", "reboot"]
+decision = "deny"
+deny_message = "Blocked by safety policy: destructive system-level operation."
+priority = 999
+
+# Kräv bekräftelse för force push
+[[rule]]
+toolName = "run_shell_command"
+commandPrefix = ["git push --force", "git push -f", "git reset --hard"]
+decision = "ask_user"
+priority = 500
+
+# Kräv bekräftelse för paketinstallationer
+[[rule]]
+toolName = "run_shell_command"
+commandPrefix = ["pip install", "npm install -g", "uv pip install"]
+decision = "ask_user"
+priority = 300
+
+# Kräv bekräftelse för Docker-operationer
+[[rule]]
+toolName = "run_shell_command"
+commandPrefix = ["docker", "docker-compose"]
+decision = "ask_user"
+priority = 300
+
+# Blockera känslig filåtkomst
+[[rule]]
+toolName = ["read_file", "write_file"]
+argsPattern = "(\.env|credentials|secrets|password|token|key\.json)"
+decision = "ask_user"
+priority = 400
