@@ -1,0 +1,14 @@
+[command]
+name = "briefing"
+description = "Kör sessionsbriefing — visar senaste aktivitet, lärdomar och systemstatus"
+prompt = """Kör session-briefingen genom att läsa följande filer och ge en sammanfattning:
+
+1. memory/log.md — Senaste sessionsaktivitet
+2. memory/lessons.md — Inlärda lärdomar
+3. memory/decisions/ — Senaste beslut (lista filnamn)
+
+Formatera som en kort briefing med sektioner:
+- Senaste aktivitet (sista 5 posterna)
+- Aktiva lärdomar
+- Senaste beslut
+- Systemstatus (kontrollera om ADK backend svarar på localhost:8000)"""

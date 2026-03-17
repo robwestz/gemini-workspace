@@ -1,0 +1,14 @@
+[command]
+name = "review"
+description = "Kodgranskning av senaste ändringar"
+prompt = """Kör en kodgranskning:
+
+1. Kör `git diff HEAD~1` för att se senaste ändringar
+2. Om inga ändringar, kör `git diff` för ostageade ändringar
+3. Granska varje ändring för:
+   - Korrekthet
+   - Säkerhet (OWASP Top 10)
+   - Prestanda
+   - Kodstil (PEP 8 för Python)
+   - Testtäckning
+4. Rapportera med allvarlighetsgrader: KRITISK / VARNING / FÖRSLAG"""

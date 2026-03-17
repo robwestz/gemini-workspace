@@ -1,0 +1,12 @@
+[command]
+name = "deploy"
+description = "Deploya workspace till Docker eller moln"
+prompt = """Kör deployment-processen:
+
+1. Verifiera att alla tester passerar: `python -m pytest adk-backend/tests/ -v`
+2. Verifiera git status är clean
+3. Bygg Docker-image: `docker build -t gemini-workspace -f docker/Dockerfile.adk .`
+4. Fråga användaren om deploy-mål (lokal Docker, DigitalOcean, Azure, Heroku)
+5. Kör deployment
+6. Verifiera med health check
+7. Logga deployment i memory/log.md"""

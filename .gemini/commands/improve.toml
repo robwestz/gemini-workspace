@@ -1,0 +1,17 @@
+[command]
+name = "improve"
+description = "Analysera systemprestanda och föreslå förbättringar"
+prompt = """Aktivera self-improve skillen. Analysera:
+
+1. memory/metrics/failures.jsonl — Felloggar
+2. memory/metrics/performance.jsonl — Prestandadata
+3. memory/metrics/metrics.jsonl — Generella mätvärden
+4. context/guardrails.md — Nuvarande guardrails
+5. memory/lessons.md — Befintliga lärdomar
+
+Producera en rapport med:
+- Felstatistik (antal, typ, trender)
+- Prestandatrender
+- Nya guardrails att lägga till
+- Uppdateringar till lessons.md
+- Rekommendationer"""
