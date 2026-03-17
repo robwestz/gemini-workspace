@@ -1,55 +1,52 @@
 ---
 name: self-improve
-description: Use this skill when the system needs to analyze its own performance, learn from failures, optimize processes, or update its own context and guardrails. Activated after repeated errors or when explicitly asked to improve.
+description: Autonomous self-improvement cycle using intelligence tools and historical analysis
+tools: [evaluate_quality_gate, get_gate_statistics, match_incident_pattern, get_failure_trends, generate_file_docs, run_benchmark]
 ---
 
-# Självförbättringsskill
+# Self-Improvement Pipeline
 
-## Syfte
+Run a comprehensive self-improvement cycle to identify weaknesses, optimize performance, and tighten quality.
 
-Analysera systemprestanda, identifiera mönster i fel, och uppdatera workspace-konfigurationen för att förhindra framtida problem.
+## Steps
 
-## Arbetsflöde
+### 1. Failure Trend Analysis
+- Call `get_failure_trends(days=30)` to identify systemic issues
+- If trend direction is "increasing", flag as urgent
+- Identify the top 3 recurring failure patterns
 
-### 1. Samla data
+### 2. Gate Performance Review
+- Call `get_gate_statistics()` to review all quality gates
+- For gates with pass rate below 70%, investigate root causes
+- For gates that always pass (100%), consider tightening thresholds
+- Apply any suggested improvements from the statistics report
 
-Läs följande filer för analys:
-- `memory/metrics/failures.jsonl` — Senaste tool/agent-fel
-- `memory/metrics/performance.jsonl` — Exekveringstidsdata
-- `memory/metrics/metrics.jsonl` — Generella mätvärden
-- `memory/lessons.md` — Aktuell lärdomsdatabas
-- `context/guardrails.md` — Aktuella guardrails
+### 3. Incident Pattern Mining
+- Call `match_incident_pattern()` for each of the top failure types
+- If similarity > 0.7 for known patterns, verify that guardrails are in place
+- If new failure classes are discovered, propose new guardrails
 
-### 2. Analysera mönster
+### 4. Benchmark Validation
+- Call `run_benchmark()` on critical workflows (tests, builds, deploys)
+- Compare against previous benchmark results
+- Flag any performance regressions (>10% slower)
 
-Leta efter:
-- Upprepade fel med samma grundorsak
-- Prestandaförsämringstrender
-- Saknade guardrails för vanliga felmönster
-- Lärdomar som borde promoveras till guardrails
+### 5. Decision Staleness Check
+- Call `generate_file_docs()` on key architecture files
+- Review referenced decisions for staleness (older than 90 days with no re-validation)
+- Flag decisions that may need revisiting based on changed context
 
-### 3. Agera
+### 6. Produce Self-Improvement Report
+Compile findings into a structured report:
+- **Health Score**: Overall system health (0-100)
+- **Urgent Issues**: Failures trending upward, gates consistently failing
+- **Optimization Opportunities**: Performance improvements, threshold adjustments
+- **Guardrail Updates**: New guardrails to add based on discovered patterns
+- **Stale Decisions**: Decisions that need human review
+- **Action Items**: Prioritized list of recommended changes
 
-Baserat på analys:
-- Lägg till nya poster i `context/guardrails.md` för återkommande felmönster
-- Uppdatera `memory/lessons.md` med nya insikter
-- Föreslå ändringar i agent-prompts om agenter konsekvent misslyckas
-- Föreslå policy-uppdateringar om verktygsbehörigheter orsakar problem
-- Uppdatera `context/domain-knowledge.md` med nyupptäckta fakta
-
-### 4. Rapportera
-
-Producera en strukturerad rapport:
-- **Analyserad period**: datumintervall
-- **Fel**: antal, topp feltyper, mest drabbade verktyg
-- **Prestanda**: genomsnittliga trender för uppgiftslängd
-- **Åtgärder vidtagna**: vad som uppdaterades
-- **Rekommendationer**: vad som kräver mänsklig intervention
-
-## Triggers
-
-Denna skill bör aktiveras:
-- Efter 5+ fel i en enda session
-- Vid början av varje dag (via headless mode cron)
-- När det explicit begärs av användaren
-- Efter ett deployment-misslyckande
+## When to Run
+- After every sprint/milestone completion
+- When failure rate spikes above normal
+- Before major releases
+- Weekly as part of maintenance cycle
